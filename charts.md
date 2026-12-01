@@ -66,12 +66,6 @@ Testing framework
 
 ![](images/pytest.png)
 
-### [wheel](https://github.com/pypa/wheel)
-
-Binary distribution format
-
-![](images/wheel.png)
-
 ### [attrs](https://github.com/python-attrs/attrs)
 
 Python classes without boilerplate
@@ -83,6 +77,12 @@ Python classes without boilerplate
 Data analysis toolkit
 
 ![](images/pandas.png)
+
+### [wheel](https://github.com/pypa/wheel)
+
+Binary distribution format
+
+![](images/wheel.png)
 
 ### [pytz](https://github.com/stub42/pytz)
 
@@ -132,17 +132,17 @@ For mathematics, science, and engineering
 
 ![](images/scipy.png)
 
-### [Flask](https://github.com/pallets/flask)
-
-Micro framework for building web apps
-
-![](images/flask.png)
-
 ### [Coverage.py](https://github.com/nedbat/coveragepy)
 
 Code coverage testing
 
 ![](images/coverage.png)
+
+### [Flask](https://github.com/pallets/flask)
+
+Micro framework for building web apps
+
+![](images/flask.png)
 
 ### [scikit-learn](https://github.com/scikit-learn/scikit-learn)
 
@@ -168,17 +168,17 @@ Coverage plugin for pytest
 
 ![](images/pytest-cov.png)
 
-### [Cython](https://github.com/cython/cython)
-
-Python to C compiler
-
-![](images/cython.png)
-
 ### [Ruff](https://github.com/charliermarsh/ruff)
 
 Linter
 
 ![](images/ruff.png)
+
+### [Cython](https://github.com/cython/cython)
+
+Python to C compiler
+
+![](images/cython.png)
 
 ### [termcolor](https://github.com/termcolor/termcolor)
 
@@ -198,17 +198,17 @@ The uncompromising Python code formatter
 
 ![](images/black.png)
 
-### [pycodestyle](https://github.com/PyCQA/pycodestyle)
-
-Style checker
-
-![](images/pycodestyle.png)
-
 ### [mypy](https://github.com/python/mypy)
 
 Optional static typing
 
 ![](images/mypy.png)
+
+### [pycodestyle](https://github.com/PyCQA/pycodestyle)
+
+Style checker
+
+![](images/pycodestyle.png)
 
 ### [pre-commit](https://github.com/pre-commit/pre-commit)
 
@@ -246,6 +246,12 @@ Machine learning library
 
 ![](images/tensorflow.png)
 
+### [HTTPX2](https://github.com/pydantic/httpx2)
+
+HTTP client
+
+![](images/httpx2.png)
+
 ### [UltraJSON](https://github.com/ultrajson/ultrajson)
 
 JSON decoder and encoder
@@ -275,12 +281,6 @@ Generic virtualenv management and test command line tool
 Humanization utilities
 
 ![](images/humanize.png)
-
-### [HTTPX2](https://github.com/pydantic/httpx2)
-
-HTTP client
-
-![](images/httpx2.png)
 
 ### [prek](https://github.com/j178/prek)
 
