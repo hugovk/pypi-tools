@@ -36,7 +36,7 @@ import subprocess
 from pathlib import Path
 from pprint import pprint  # noqa: F401
 
-from termcolor import colored, cprint  # pip install termcolor
+from termcolor import green, red, yellow  # pip install termcolor
 
 from top_repos import get_top_packages, load_from_file
 
@@ -73,9 +73,9 @@ def do_cmd(cmd, check_return=True, flip_error=False):
         result.returncode = 1 if result.returncode == 0 else 0
 
     print(result.stdout)
-    colour = "green" if result.returncode == 0 else "red"
-    cprint(result.stderr, colour)
-    cprint(f"  return code: {result.returncode}", colour)
+    colour = green if result.returncode == 0 else red
+    print(colour(result.stderr))
+    print(colour(f"  return code: {result.returncode}"))
 
     if check_return:
         if "Mercurial (hg) is required to use this repository." in result.stderr:
@@ -153,9 +153,9 @@ def main():
         name = package["name"]
         try:
             repo_url = repos[name]
-            print(i + 1, colored(f"{name} {repo_url}", "green"))
+            print(i + 1, green(f"{name} {repo_url}"))
         except KeyError:
-            print(i + 1, colored(f"{name} repo not found", "yellow"))
+            print(i + 1, yellow(f"{name} repo not found"))
             continue
 
         clone_dir = CLONE_ROOT / repo_url_dir_name(repo_url)
@@ -178,11 +178,11 @@ def main():
             or "http://numba.github.com" == repo_url
             or "sourceforge.net" in repo_url
         ):
-            cprint("  Skipping Hg and uncloneable links", "yellow")
+            print(yellow("  Skipping Hg and uncloneable links"))
             continue
         elif os.path.isdir(clone_dir):
             if args.skip_existing:
-                cprint("  Repo exists, skipping", "yellow")
+                print(yellow("  Repo exists, skipping"))
                 continue
         else:
             cmd = f"git clone --depth 1 {repo_url} {clone_dir}"

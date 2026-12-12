@@ -25,7 +25,7 @@ from urllib.parse import urlparse
 import httpx2 as httpx  # pip install httpx2
 from platformdirs import user_cache_dir  # pip install platformdirs
 from slugify import slugify  # pip install python-slugify
-from termcolor import colored, cprint  # pip install termcolor
+from termcolor import green, red  # pip install termcolor
 
 import source_finder
 
@@ -194,9 +194,9 @@ def find_source_repo(package):
     found_url = _normalise_url(found_url)
 
     if found_url and PRINT:
-        cprint(found_url, "green")
+        print(green(found_url))
     else:
-        _print_stderr(colored(found_url, "red"))
+        _print_stderr(red(found_url))
 
     return found_url
 

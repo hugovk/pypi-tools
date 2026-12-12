@@ -12,4 +12,4 @@ pypistats
 python-dateutil
 python-slugify
 rich
-termcolor
+termcolor >= 3.4

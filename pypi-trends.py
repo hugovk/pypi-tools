@@ -35,7 +35,7 @@ import time
 import urllib.request
 
 from dateutil.relativedelta import relativedelta  # pip install python-dateutil
-from termcolor import colored, cprint  # pip install termcolor
+from termcolor import green, red, yellow  # pip install termcolor
 
 now = dt.datetime.now(tz=dt.UTC).date()
 
@@ -187,7 +187,7 @@ def main():
         earliest_start_date = five_months_ago()
         if args.from_date < earliest_start_date:
             args.from_date = earliest_start_date
-            cprint(f"Set earliest start date for pypistats: {args.from_date}", "yellow")
+            print(yellow(f"Set earliest start date for pypistats: {args.from_date}"))
 
     from_year, from_month = yyyy_mm_to_ints(args.from_date)
     to_year, to_month = yyyy_mm_to_ints(args.to_date)
@@ -204,14 +204,14 @@ def main():
 
     for year, month in years_months:
         if year == 2016 and month == 4:
-            cprint("  No data for 2016-04, skipping", "yellow")
+            print(yellow("  No data for 2016-04, skipping"))
             continue
         first = dt.date(year, month, 1)
         last = first + relativedelta(months=1) - relativedelta(days=1)
         print(first, last)
 
         if last >= now:
-            cprint("  End date should be in the past", "red")
+            print(red("  End date should be in the past"))
             reds += 1
             sys.exit(1)
 
@@ -222,7 +222,7 @@ def main():
         outfile = f"{prefix}{year}-{month:02d}.json"
         outfile = os.path.join("data", outfile)
         if os.path.isfile(outfile):
-            cprint(f"  {outfile} exists, skipping", "yellow")
+            print(yellow(f"  {outfile} exists, skipping"))
             yellows += 1
             continue
 
@@ -236,10 +236,10 @@ def main():
             try:
                 fetch_clickpy(query, outfile)
             except (OSError, ValueError) as e:
-                cprint(f"  {e}", "red")
+                print(red(f"  {e}"))
                 reds += 1
             else:
-                cprint(f"  {outfile}", "green")
+                print(green(f"  {outfile}"))
                 greens += 1
             continue
 
@@ -262,7 +262,7 @@ def main():
             # os.system(cmd)
             exitcode, output = subprocess.getstatusoutput(cmd)
             if exitcode == 0:
-                cprint(f"  {outfile}", "green")
+                print(green(f"  {outfile}"))
                 greens += 1
             else:
                 error = output.splitlines()[-1]
@@ -270,16 +270,16 @@ def main():
                     if "google.api_core.exceptions" in line:
                         error = line
                         break
-                cprint(error, "red")
+                print(red(error))
 
                 reds += 1
                 if os.path.getsize(outfile) == 0:
                     os.remove(outfile)
 
     print(
-        colored(f"{greens}", "green"),
-        colored(f"{yellows}", "yellow"),
-        colored(f"{reds}", "red"),
+        green(f"{greens}"),
+        yellow(f"{yellows}"),
+        red(f"{reds}"),
     )
 
 
